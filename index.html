@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title></title>
+<title>hectorAlbumes o.1</title>
+<link rel="icon" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,900;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -86,24 +87,24 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
 /* DETAIL */
 #view-detail{animation:fadeUp .3s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.d-hero{position:relative;min-height:320px;display:flex;align-items:flex-end;overflow:hidden}
+.d-hero{position:relative;min-height:200px;display:flex;align-items:flex-end;overflow:hidden}
 .d-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(60px) brightness(.35) saturate(1.5);transform:scale(1.1)}
 .d-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 20%,var(--bg) 100%)}
-.d-content{position:relative;z-index:2;display:flex;gap:28px;align-items:flex-end;padding:40px 32px 28px;width:100%}
-.d-cover{width:200px;height:200px;border-radius:10px;flex-shrink:0;overflow:hidden;background:var(--bg3);box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+.d-content{position:relative;z-index:2;display:flex;gap:22px;align-items:flex-end;padding:28px 32px 22px;width:100%}
+.d-cover{width:140px;height:140px;border-radius:10px;flex-shrink:0;overflow:hidden;background:var(--bg3);box-shadow:0 16px 48px rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center}
 .d-cover img{width:100%;height:100%;object-fit:cover}
 .d-cover-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg3)}
 .d-cover-ph svg{width:50%;height:50%;color:var(--bg5)}
 .d-info{flex:1;min-width:0}
-.d-type{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:6px}
-.d-title{font-size:36px;font-weight:900;letter-spacing:-1.5px;line-height:1.05;margin-bottom:6px;word-break:break-word}
-.d-artist{font-size:15px;color:rgba(255,255,255,.65);margin-bottom:4px;font-weight:500}
-.d-meta{font-size:13px;color:rgba(255,255,255,.4);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.d-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:5px}
+.d-title{font-size:28px;font-weight:900;letter-spacing:-1px;line-height:1.05;margin-bottom:5px;word-break:break-word}
+.d-artist{font-size:14px;color:rgba(255,255,255,.65);margin-bottom:4px;font-weight:500}
+.d-meta{font-size:12px;color:rgba(255,255,255,.38);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .d-meta-dot{opacity:.4}
-.d-score-blk{text-align:right;flex-shrink:0;min-width:120px}
-.score-huge{font-size:70px;font-weight:900;letter-spacing:-4px;line-height:1;font-family:'DM Mono',monospace}
-.score-lbl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.45;margin-top:4px}
-.rym-badge{font-size:13px;font-weight:700;padding:4px 12px;border-radius:500px;display:inline-block;margin-top:6px}
+.d-score-blk{text-align:right;flex-shrink:0;min-width:110px;align-self:center}
+.score-huge{font-size:58px;font-weight:900;letter-spacing:-3px;line-height:1;font-family:'DM Mono',monospace}
+.score-lbl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.4;margin-top:3px}
+.rym-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:500px;display:inline-block;margin-top:5px}
 .d-actions{padding:16px 32px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.07)}
 .btn-back{display:flex;align-items:center;gap:8px;background:var(--bg3);border:none;color:var(--txt);border-radius:500px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s}
 .btn-back:hover{background:var(--bg4)}
@@ -152,14 +153,14 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
 @keyframes pulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
 
 /* FULLSCREEN SCORER */
-.fs{position:fixed;inset:0;background:var(--bg);z-index:200;display:none;flex-direction:column}
+.fs{position:fixed;inset:0;background:var(--bg);z-index:200;display:none;flex-direction:column;overflow:hidden}
 .fs.open{display:flex;animation:fsIn .22s ease}
 @keyframes fsIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
-.fs-body{flex:1;overflow-y:auto;display:flex;flex-direction:column;position:relative}
+.fs-body{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;position:relative}
 .fs-body::-webkit-scrollbar{width:5px}.fs-body::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
 .fs-close-btn{position:fixed;top:18px;right:24px;z-index:300;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);border:none;color:var(--txt);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .15s;font-family:'DM Sans',sans-serif}
 .fs-close-btn:hover{background:rgba(255,255,255,.15)}
-.fs-save-btn{position:fixed;bottom:28px;right:32px;z-index:300;background:var(--accent);color:#000;border:none;border-radius:500px;padding:13px 32px;font-size:15px;font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;box-shadow:0 8px 32px rgba(29,185,84,.35)}
+.fs-save-btn{align-self:flex-end;margin:16px 32px 32px auto;background:var(--accent);color:#000;border:none;border-radius:500px;padding:13px 32px;font-size:15px;font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;box-shadow:0 8px 32px rgba(29,185,84,.35)}
 .fs-save-btn:hover{background:var(--accent-dk);transform:scale(1.03)}
 .fs-save-btn:disabled{background:var(--bg4);color:var(--txt3);cursor:not-allowed;transform:none;box-shadow:none}
 .search-step{max-width:600px;margin:0 auto;padding:60px 24px 40px;width:100%;animation:fadeUp .3s ease}
@@ -171,7 +172,7 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
 .s-inp:focus{border-color:var(--accent)}
 .s-inp::placeholder{color:var(--txt3)}
 .res-box{background:var(--bg2);border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
-.res-item{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;transition:background .15s;border-bottom:1px solid rgba(255,255,255,.05)}
+.res-item{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;transition:background .15s, transform .15s;border-bottom:1px solid rgba(255,255,255,.05)}
 .res-item:last-child{border-bottom:none}
 .res-item:hover{background:var(--bg3)}
 .res-th{width:46px;height:46px;border-radius:5px;background:var(--bg3);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
@@ -183,31 +184,31 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
 .res-sub{font-size:12px;color:var(--txt2);margin-top:2px}
 .res-arr{color:var(--txt3);font-size:18px}
 .s-status{padding:18px;text-align:center;color:var(--txt2);font-size:13px}
-.score-step{display:none;flex:1;flex-direction:column}
+.score-step{display:none;flex:1;flex-direction:column;overflow-x:hidden;max-width:100vw}
 .score-step.show{display:flex;animation:fadeUp .3s ease}
-/* Hero con portada grande */
-.sh-hero{position:relative;flex-shrink:0;min-height:260px;display:flex;align-items:flex-end}
-.sh-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(50px) brightness(.3) saturate(1.8);transform:scale(1.1)}
-.sh-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 0%,var(--bg) 100%)}
-.sh-c{position:relative;z-index:2;display:flex;gap:28px;align-items:flex-end;padding:32px 40px 24px;width:100%}
-.sh-cov{width:160px;height:160px;border-radius:10px;overflow:hidden;background:var(--bg3);flex-shrink:0;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+/* Hero scorer — mismas proporciones que el hero del detail */
+.sh-hero{position:relative;flex-shrink:0;min-height:200px;display:flex;align-items:flex-end}
+.sh-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(60px) brightness(.35) saturate(1.5);transform:scale(1.1)}
+.sh-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 20%,var(--bg) 100%)}
+.sh-c{position:relative;z-index:2;display:flex;gap:22px;align-items:flex-end;padding:28px 32px 22px;width:100%}
+.sh-cov{width:140px;height:140px;border-radius:10px;overflow:hidden;background:var(--bg3);flex-shrink:0;position:relative;box-shadow:0 16px 48px rgba(0,0,0,.7)}
 .sh-cov img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .sh-cov-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg3)}
-.sh-cov-ph svg{width:40%;height:40%;color:var(--bg5)}
+.sh-cov-ph svg{width:50%;height:50%;color:var(--bg5)}
 .sh-info{flex:1;min-width:0}
-.sh-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:5px}
-.sh-title{font-size:24px;font-weight:900;letter-spacing:-0.8px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-artist{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:4px}
-.sh-meta{font-size:12px;color:rgba(255,255,255,.3)}
-.sh-live{text-align:right;flex-shrink:0;min-width:110px}
-.live-num{font-size:56px;font-weight:900;letter-spacing:-3px;line-height:1;transition:color .3s;font-family:'DM Mono',monospace}
-.live-lbl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.4;margin-top:4px}
-.live-rym{font-size:12px;font-weight:700;padding:3px 10px;border-radius:500px;margin-top:4px;display:inline-block;transition:all .3s}
-.score-main{display:flex;flex:1;min-height:0;overflow:hidden}
+.sh-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:5px}
+.sh-title{font-size:28px;font-weight:900;letter-spacing:-1px;line-height:1.05;margin-bottom:5px;word-break:break-word}
+.sh-artist{font-size:14px;color:rgba(255,255,255,.65);margin-bottom:4px;font-weight:500}
+.sh-meta{font-size:12px;color:rgba(255,255,255,.38)}
+.sh-live{text-align:right;flex-shrink:0;min-width:110px;align-self:center}
+.live-num{font-size:58px;font-weight:900;letter-spacing:-3px;line-height:1;transition:color .3s;font-family:'DM Mono',monospace}
+.live-lbl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.4;margin-top:3px}
+.live-rym{font-size:12px;font-weight:700;padding:3px 10px;border-radius:500px;margin-top:5px;display:inline-block;transition:all .3s}
+.score-main{display:flex;flex:1;min-height:0;overflow:hidden;max-width:100%}
 .tracks-col{flex:1;overflow-y:auto}
 .tracks-col::-webkit-scrollbar{width:4px}.tracks-col::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:2px}
 .sc-hdr{display:grid;grid-template-columns:40px 1fr 80px;gap:10px;padding:14px 32px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--txt3);position:sticky;top:0;background:var(--bg);z-index:5}
-.sc-row{display:grid;grid-template-columns:40px 1fr 80px;gap:10px;align-items:center;padding:8px 32px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s;animation:rowIn .25s ease both}
+.sc-row{display:grid;grid-template-columns:40px 1fr 80px;gap:10px;align-items:center;padding:8px 32px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s;animation:fadeInUp .18s ease both}
 .sc-row:hover{background:var(--bg2)}
 .sc-num{font-size:12px;color:var(--txt3);text-align:center;font-family:'DM Mono',monospace}
 .sc-name{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -226,6 +227,49 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
 .sum-val{font-weight:700;font-family:'DM Mono',monospace;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
 @keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
 .img-shimmer{background:linear-gradient(90deg,var(--bg3) 25%,var(--bg4) 50%,var(--bg3) 75%);background-size:400px 100%;animation:shimmer 1.4s infinite linear}
+
+/* ── Animaciones extra ── */
+@keyframes popIn{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(29,185,84,0)}50%{box-shadow:0 0 18px 4px rgba(29,185,84,.18)}}
+
+/* Tarjetas del grid con entrada escalonada */
+.album-card{animation:popIn .35s cubic-bezier(.34,1.3,.64,1) both}
+
+/* Stat cards */
+.stat-card{transition:background .15s, transform .2s cubic-bezier(.34,1.2,.64,1), box-shadow .2s}
+.stat-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(0,0,0,.35)}
+
+/* Nav sidebar hover */
+.nav-btn{transition:background .15s, color .15s}
+
+/* Resultados de búsqueda */
+.res-item{transition:background .15s}
+
+
+/* Hero del detail: título aparece con slide */
+#view-detail .d-title{animation:slideInLeft .4s cubic-bezier(.34,1.1,.64,1) both}
+#view-detail .d-score-blk{animation:slideInRight .4s cubic-bezier(.34,1.1,.64,1) both}
+#view-detail .d-artist{animation:fadeInUp .35s .08s ease both}
+#view-detail .d-meta{animation:fadeInUp .35s .14s ease both}
+
+/* Panel lateral del detail */
+.panel-block{animation:fadeInUp .3s ease both}
+.panel-block:nth-child(2){animation-delay:.06s}
+.panel-block:nth-child(3){animation-delay:.12s}
+
+/* Tracks del detail */
+.tr-row{transition:background .12s, transform .12s}
+.tr-row:hover{transform:translateX(3px)}
+
+/* Pill badge bounce suave */
+.pill{transition:transform .15s, background .2s}
+.album-card:hover .pill{transform:scale(1.08)}
+
+/* Toast más suave */
+.toast{transition:transform .35s cubic-bezier(.34,1.4,.64,1), opacity .25s}
 .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg2);border:1px solid rgba(255,255,255,.12);color:var(--txt);padding:12px 22px;border-radius:500px;font-size:13px;font-weight:600;z-index:999;pointer-events:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;display:flex;align-items:center;gap:8px}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;flex-shrink:0}
@@ -240,14 +284,14 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
 
     <button class="add-btn" onclick="openScorer()">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-      Agregar álbum
+      agregar álbum
     </button>
   </div>
   <div class="sb-scroll">
     <div class="nav-lbl">Biblioteca</div>
     <button class="nav-btn active" onclick="showView('home')">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-      Catálogo
+      catálogo
     </button>
     <div class="nav-lbl">Álbumes</div>
     <div id="sb-list"></div>
@@ -258,10 +302,10 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
 <div class="main">
   <div id="view-home">
     <div class="topbar">
-      <div class="topbar-title">puntuar Albumes test.. jejeje</div>
+      <div class="topbar-title">o.1.1</div>
       <button class="topbar-add" onclick="openScorer()">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-        Agregar
+        agregar
       </button>
     </div>
     <div class="content">
@@ -270,11 +314,17 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
         <div class="empty-icon">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
         </div>
-        <h2>No hay nada por acá</h2>
-        <p>Agregá el primer álbum para empezar.</p>
+        <h2>no hay nada por acá..</h2>
+        <p>agrega el primer álbum para empezar</p>
       </div>
       <div id="grid-wrap" class="hidden">
-        <div class="sec-title">Todos los álbumes</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px">
+          <div class="sec-title" style="margin-bottom:0">Todos los álbumes</div>
+          <div style="position:relative;flex-shrink:0">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--txt3);pointer-events:none"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input id="grid-search" type="text" placeholder="Buscar..." autocomplete="off" oninput="filterGrid(this.value)" style="background:var(--bg3);border:1.5px solid transparent;border-radius:8px;padding:7px 12px 7px 30px;color:var(--txt);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;width:180px;transition:border-color .2s" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='transparent'">
+          </div>
+        </div>
         <div class="album-grid" id="album-grid"></div>
       </div>
     </div>
@@ -305,10 +355,10 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
     <div class="d-actions">
       <button class="btn-back" onclick="showView('home')">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-        Volver
+        volver
       </button>
-      <button class="btn-del" onclick="editDetail()" style="border-color:var(--accent);color:var(--accent)" onmouseover="this.style.borderColor='var(--accent-dk)';this.style.color='var(--accent-dk)'" onmouseout="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'">✏️ Editar puntuación</button>
-      <button class="btn-del" onclick="deleteDetail()">Eliminar</button>
+      <button class="btn-del" onclick="editDetail()" style="border-color:var(--accent);color:var(--accent)" onmouseover="this.style.borderColor='var(--accent-dk)';this.style.color='var(--accent-dk)'" onmouseout="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'">✏️ editar puntuación</button>
+      <button class="btn-del" onclick="deleteDetail()">eliminar</button>
     </div>
     <div class="d-body">
       <div class="tracks-sec">
@@ -324,13 +374,12 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
 <!-- FULLSCREEN SCORER -->
 <div class="fs" id="fs">
   <button class="fs-close-btn" onclick="closeScorer()">✕</button>
-  <button class="fs-save-btn" id="btn-save" onclick="saveAlbum()" disabled>Guardar puntuación</button>
   <div class="fs-body">
     <div class="search-step" id="step-search">
-      <h2>Buscar álbum</h2>
+      <h2>buscar álbum</h2>
       <div class="s-wrap">
         <div class="s-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
-        <input class="s-inp" id="s-inp" type="text" placeholder="ej: Sui Generis, Patricio Rey, La Renga..." autocomplete="off" oninput="onSearch(this.value)">
+        <input class="s-inp" id="s-inp" type="text" placeholder="" autocomplete="off" oninput="onSearch(this.value)">
       </div>
       <div id="res-box"></div>
     </div>
@@ -367,15 +416,12 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
             <div class="sum-grade-lbl" id="sum-grade-lbl">Sin puntuaciones</div>
           </div>
           <div class="sum-block">
-            <div class="sum-title">Distribución</div>
-            <div id="sum-dist"></div>
-          </div>
-          <div class="sum-block">
             <div class="sum-title">Estadísticas</div>
             <div id="sum-stats"></div>
           </div>
         </div>
       </div>
+      <button class="fs-save-btn" id="btn-save" onclick="saveAlbum()" disabled>guardar puntuación</button>
     </div>
   </div>
 </div>
@@ -425,12 +471,10 @@ function renderHome(){renderStats();renderGrid();renderSidebar()}
 function renderStats(){
   const el=document.getElementById('stats-row');
   if(!albums.length){el.innerHTML='';return}
-  const avg=albums.reduce((a,b)=>a+b.score,0)/albums.length;
   const best=albums.reduce((a,b)=>a.score>b.score?a:b);
   const worst=albums.reduce((a,b)=>a.score<b.score?a:b);
   el.innerHTML=`
     <div class="stat-card"><div class="stat-lbl">Álbumes</div><div class="stat-val" style="color:#fc3c44">${albums.length}</div><div class="stat-sub">en catálogo</div></div>
-    <div class="stat-card"><div class="stat-lbl">Promedio general</div><div class="stat-val" style="color:#ffd60a">${avg.toFixed(2)}</div><div class="stat-sub">/ 10</div></div>
     <div class="stat-card"><div class="stat-lbl">Mejor álbum</div><div class="stat-val" style="font-size:14px;margin-top:6px;letter-spacing:-0.3px;color:#30d158">${best.title}</div><div class="stat-sub">${best.score.toFixed(2)} / 10</div></div>
     <div class="stat-card"><div class="stat-lbl">Peor álbum</div><div class="stat-val" style="font-size:14px;margin-top:6px;letter-spacing:-0.3px;color:#fc3c44">${worst.title}</div><div class="stat-sub">${worst.score.toFixed(2)} / 10</div></div>`;
 }
@@ -438,8 +482,8 @@ function renderGrid(){
   const empty=document.getElementById('empty'),wrap=document.getElementById('grid-wrap'),grid=document.getElementById('album-grid');
   if(!albums.length){empty.classList.remove('hidden');wrap.classList.add('hidden');return}
   empty.classList.add('hidden');wrap.classList.remove('hidden');
-  grid.innerHTML=[...albums].sort((a,b)=>b.score-a.score).map(a=>`
-    <div class="album-card" onclick="openDetail('${a.id}')">
+  grid.innerHTML=[...albums].sort((a,b)=>b.score-a.score).map((a,_i)=>`
+    <div class="album-card" onclick="openDetail('${a.id}')" style="animation-delay:${_i*.04}s">
       <div class="a-cover img-shimmer">${a.cover?`<img data-src="${a.cover}" class="lazy-img" style="opacity:0;transition:opacity .3s" alt="" onload="this.style.opacity='1';this.closest('.img-shimmer')&&this.closest('.img-shimmer').classList.remove('img-shimmer')" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`:''}
         <div class="a-cover-ph" style="${a.cover?'display:none':''}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
       </div>
@@ -451,7 +495,7 @@ function renderGrid(){
 }
 function renderSidebar(){
   const el=document.getElementById('sb-list');
-  if(!albums.length){el.innerHTML='<div style="padding:6px 8px;font-size:12px;color:var(--txt3)">Sin álbumes aún</div>';return}
+  if(!albums.length){el.innerHTML='<div style="padding:6px 8px;font-size:12px;color:var(--txt3)">sin álbumes aún</div>';return}
   el.innerHTML=[...albums].sort((a,b)=>b.score-a.score).map(a=>`
     <div class="sb-album" onclick="openDetail('${a.id}')">
       <div class="sb-th img-shimmer">${a.cover?`<img data-src="${a.cover}" class="lazy-img" style="width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s" alt="" onload="this.style.opacity='1';this.closest('.img-shimmer')&&this.closest('.img-shimmer').classList.remove('img-shimmer')" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="sb-th-ph" style="display:none"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>`:'<div class="sb-th-ph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>'}</div>
@@ -474,7 +518,7 @@ async function fetchLastFm(artist,album){
 async function openDetail(id){
   const a=albums.find(x=>x.id===id);if(!a)return;
   detailId=id;
-  const ry=rym(a.score),col=scCol(a.score);
+  const col=scCol(a.score);
   const hasCover=!!a.cover;
   document.getElementById('d-bg').style.backgroundImage=hasCover?`url(${a.cover})`:'none';
   document.getElementById('d-cover').innerHTML=hasCover
@@ -482,13 +526,10 @@ async function openDetail(id){
     :`<div class="d-cover-ph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>`;
   document.getElementById('d-title').textContent=a.title;
   document.getElementById('d-artist').textContent=a.artist;
-  // Tipo dinámico con géneros
-  const genres=a.genres&&a.genres.length?a.genres:[];
-  const typeStr=genres.length?'Álbum · '+genres.slice(0,2).join(', '):'Álbum';
-  document.getElementById('d-type').textContent=typeStr;
+  document.getElementById('d-type').textContent='Álbum';
   const sc2=a.tracks.filter(t=>t.score!==null&&!isNaN(t.score));
-  const durationStr=a.totalDuration?fmtDur(a.totalDuration):'';
-  const metaParts=[a.year||'',a.tracks.length+' canciones',durationStr,a.country||''].filter(Boolean);
+  const genres=a.genres&&a.genres.length?a.genres:[];
+  const metaParts=[a.year||'',a.tracks.length+' canciones',...genres.slice(0,3)].filter(Boolean);
   document.getElementById('d-meta').innerHTML=metaParts.map((p,i)=>i<metaParts.length-1?`<span>${p}</span><span class="d-meta-dot">·</span>`:`<span>${p}</span>`).join('');
   const ds=document.getElementById('d-score');ds.textContent=a.score.toFixed(2);ds.style.color=col;
   const dr=document.getElementById('d-rym');dr.textContent='/ 10';dr.style.background='transparent';dr.style.color='var(--txt3)';
@@ -500,47 +541,24 @@ async function openDetail(id){
       <div class="t-sc" style="color:${c}">${t.score!==null&&!isNaN(t.score)?t.score.toFixed(1):'—'}</div>
     </div>`;
   }).join('');
-  const dist=Array(10).fill(0);sc2.forEach(t=>dist[Math.min(9,Math.floor(t.score))]++);
-  const maxd=Math.max(...dist,1);
   const best2=sc2.length?sc2.reduce((a,b)=>a.score>b.score?a:b):null;
   const worst2=sc2.length?sc2.reduce((a,b)=>a.score<b.score?a:b):null;
   const top3=[...sc2].sort((a,b)=>b.score-a.score).slice(0,3);
-  const infoRows=[
-    ['Puntuación',a.score.toFixed(2)+' / 10'],
-    ['Canciones puntuadas',sc2.length+'/'+a.tracks.length],
-    ['Nota máxima',best2?best2.score.toFixed(1)+' — '+best2.name:'—'],
-    ['Nota mínima',worst2?worst2.score.toFixed(1)+' — '+worst2.name:'—'],
-    ['Año de lanzamiento',a.year||'—'],
-    ['Artista',a.artist],
-    ['País',a.country||'—'],
-    ['Sello',a.label||'—'],
-    ...(durationStr?[['Duración total',durationStr]]:[]),
+  const statsRows=[
+    ['puntuación',a.score.toFixed(2)+' / 10'],
+    ['canciones puntuadas',sc2.length+'/'+a.tracks.length],
+    ['nota máxima',best2?best2.score.toFixed(1)+' — '+best2.name:'—'],
+    ['nota mínima',worst2?worst2.score.toFixed(1)+' — '+worst2.name:'—'],
   ];
   document.getElementById('d-side').innerHTML=`
-    <div class="rym-ext-blk" id="lastfm-block">
-      <div class="p-title">Puntuación del público</div>
-      <div class="loading-pulse">
-        <div class="pulse-dot"></div><div class="pulse-dot"></div><div class="pulse-dot"></div>
-        <span>Cargando datos de Last.fm...</span>
-      </div>
-    </div>
     <div class="panel-block">
       <div class="p-title">Mi calificación</div>
       <div style="font-size:38px;font-weight:900;letter-spacing:-2px;color:${col}">${a.score.toFixed(2)}</div>
       <div style="font-size:12px;color:var(--txt2);margin-top:4px">/ 10</div>
     </div>
     <div class="panel-block">
-      <div class="p-title">Distribución de notas</div>
-      ${[9,8,7,6,5,4,3,2,1,0].map(n=>`<div class="dist-row">
-        <div class="dist-lbl">${n}</div>
-        <div class="dist-bg"><div class="dist-fill" style="width:${Math.round(dist[n]/maxd*100)}%;background:${scCol(n+.5)}"></div></div>
-        <div class="dist-ct">${dist[n]}</div>
-      </div>`).join('')}
-    </div>
-    <div class="panel-block">
-      <div class="p-title">Metadata del álbum</div>
-      ${infoRows.map(([k,v])=>`<div class="info-row"><div class="info-key">${k}</div><div class="info-val">${v}</div></div>`).join('')}
-      ${genres.length?`<div class="info-row"><div class="info-key">Géneros</div><div class="info-val genres-val">${genres.join(', ')}</div></div>`:''}
+      <div class="p-title">Estadísticas</div>
+      ${statsRows.map(([k,v])=>`<div class="info-row"><div class="info-key">${k}</div><div class="info-val">${v}</div></div>`).join('')}
     </div>
     ${top3.length?`<div class="panel-block"><div class="p-title">Mejores canciones</div>
       ${top3.map((t,i)=>`<div class="ht">
@@ -549,7 +567,6 @@ async function openDetail(id){
       </div>`).join('')}
     </div>`:''}`;
   showView('detail');
-  fetchLastFmForDetail(a.artist,a.title);
 }
 
 async function fetchLastFmForDetail(artist,album){
@@ -561,14 +578,14 @@ async function fetchLastFmForDetail(artist,album){
     const lf=data.album;
     if(!lf||data.error){
       // Fallback: just show a nice message
-      block.innerHTML=`<div class="p-title">Puntuación del público</div><div style="font-size:12px;color:var(--txt3);padding:4px 0">No se encontraron datos en Last.fm para este álbum.</div>`;
+      block.innerHTML=`<div class="p-title">puntuación del público</div><div style="font-size:12px;color:var(--txt3);padding:4px 0">No se encontraron datos en Last.fm para este álbum.</div>`;
       return;
     }
     const listeners=lf.listeners?parseInt(lf.listeners).toLocaleString('es-AR'):'—';
     const plays=lf.playcount?parseInt(lf.playcount).toLocaleString('es-AR'):'—';
     const tags=(lf.tags?.tag||[]).slice(0,5).map(t=>t.name);
     block.innerHTML=`
-      <div class="p-title">Puntuación del público · Last.fm</div>
+      <div class="p-title">puntuación del público · Last.fm</div>
       <div class="rym-ext-row">
         <div style="flex:1">
           <div style="font-size:28px;font-weight:900;letter-spacing:-1px;color:var(--red)">${listeners}</div>
@@ -581,7 +598,7 @@ async function fetchLastFmForDetail(artist,album){
       </div>
       ${tags.length?`<div class="rym-tag-row">${tags.map(t=>`<span class="rym-tag">${t}</span>`).join('')}</div>`:''}`;
   }catch(e){
-    if(block)block.innerHTML=`<div class="p-title">Puntuación del público</div><div style="font-size:12px;color:var(--txt3);padding:4px 0">Error al cargar datos de Last.fm.</div>`;
+    if(block)block.innerHTML=`<div class="p-title">puntuación del público</div><div style="font-size:12px;color:var(--txt3);padding:4px 0">Error al cargar datos de Last.fm.</div>`;
   }
 }
 
@@ -605,7 +622,7 @@ function openScorer(){
   document.getElementById('s-inp').value='';
   document.getElementById('res-box').innerHTML='';
   document.getElementById('btn-save').disabled=true;
-  document.getElementById('btn-save').textContent='Guardar puntuación';
+  document.getElementById('btn-save').textContent='guardar puntuación';
   sel=null;setTimeout(()=>document.getElementById('s-inp').focus(),200);
 }
 function editDetail(){
@@ -638,45 +655,205 @@ function onSearch(v){
   clearTimeout(stimer);
   const box=document.getElementById('res-box');
   if(v.length<2){box.innerHTML='';return}
-  box.innerHTML='<div class="res-box"><div class="s-status">Buscando...</div></div>';
-  stimer=setTimeout(()=>doSearch(v),450);
+  box.innerHTML='<div class="res-box"><div class="s-status">buscando...</div></div>';
+  stimer=setTimeout(()=>doSearch(v),200);
 }
-async function doSearch(q){
-  const box=document.getElementById('res-box');
-  try{
-    const r=await fetch(`https://musicbrainz.org/ws/2/release?query=${encodeURIComponent(q)}&limit=8&fmt=json`,{headers:{'User-Agent':'rageylo-ratings/3.0 (https://aitiano65.neocities.org)'}});
-    const d=await r.json();
-    const releases=d.releases||[];
-    if(!releases.length){box.innerHTML='<div class="res-box"><div class="s-status">Sin resultados. Probá otro nombre.</div></div>';return}
-    window._sr=releases.map(r=>({
-      mbid:r.id,
-      title:r.title,
-      artist:(r['artist-credit']||[{name:'?'}])[0].name,
-      year:r.date?r.date.slice(0,4):'',
-      country:r.country||'',
-      cover:`https://coverartarchive.org/release/${r.id}/front-250`,
-      tracks:[]
+function filterGrid(q){
+  const cards=document.querySelectorAll('#album-grid .album-card');
+  const s=q.toLowerCase().trim();
+  cards.forEach(c=>{
+    const title=c.querySelector('.a-title')?.textContent.toLowerCase()||'';
+    const artist=c.querySelector('.a-artist')?.textContent.toLowerCase()||'';
+    c.style.display=(!s||title.includes(s)||artist.includes(s))?'':'none';
+  });
+}
+
+// Cache de portadas (rgid -> url string | null)
+const _coverCache = new Map();
+// AbortController para cancelar búsquedas anteriores
+let _searchAbort = null;
+
+/* ---- SCORING ---- */
+function scoreRelease(r, q) {
+  const qLow = q.toLowerCase().trim();
+  const qWords = qLow.split(/\s+/);
+  const titleLow = (r.title || '').toLowerCase();
+  const artistLow = ((r['artist-credit'] || [])[0]?.name || '').toLowerCase();
+  let sc = r.score || 0;
+  const combined = titleLow + ' ' + artistLow;
+
+  // ── Relevancia de la query ──
+  if (qWords.every(w => combined.includes(w))) sc += 50;
+  if (titleLow.includes(qLow)) sc += 25;
+  if (artistLow.includes(qLow)) sc += 20;
+  if (!qWords.some(w => titleLow.includes(w))) sc -= 25;
+
+  // ── Tipo de release-group: álbumes de estudio primero ──
+  const primaryType = r['release-group']?.['primary-type'] || '';
+  const secTypes = r['release-group']?.['secondary-types'] || [];
+  if (primaryType === 'Album') sc += 40;        // boost fuerte a álbumes
+  else if (primaryType === 'EP') sc += 5;
+  else if (primaryType === 'Single') sc -= 35;   // penalizar singles fuerte
+  else if (primaryType === 'Broadcast') sc -= 50;
+  else if (!primaryType) sc -= 20;               // sin tipo = oscuro
+
+  // ── Secundarios: eliminar casi toda la basura ──
+  if (secTypes.includes('Live')) sc -= 40;
+  if (secTypes.includes('Compilation')) sc -= 20;
+  if (secTypes.includes('Remix')) sc -= 50;      // remixes fuera
+  if (secTypes.includes('Demo')) sc -= 45;
+  if (secTypes.includes('Mixtape/Street')) sc -= 15;
+  if (secTypes.includes('Spokenword')) sc -= 60;
+  if (secTypes.includes('Audiobook')) sc -= 60;
+
+  // ── Portada = álbum conocido y oficial ──
+  if (r['cover-art-archive']?.front) sc += 20;
+  else sc -= 10;                                 // sin portada = menos conocido
+
+  // ── Penalizar remixes/edits detectados por título ──
+  if (/remix|edit|bootleg|instrumental|acapella|cover|mix\b/i.test(titleLow)) sc -= 40;
+
+  return sc;
+}
+
+/* ---- BÚSQUEDA PRINCIPAL ---- */
+async function doSearch(q) {
+  const box = document.getElementById('res-box');
+  // Cancelar búsqueda anterior
+  if (_searchAbort) { _searchAbort.abort(); }
+  _searchAbort = new AbortController();
+  const signal = _searchAbort.signal;
+  const UA = 'rageylo-ratings/3.0 (https://aitiano65.neocities.org)';
+
+  try {
+    // Construir hasta 3 queries: general + particiones artista/título
+    const parts = q.trim().split(/\s+/);
+    const urls = [`https://musicbrainz.org/ws/2/release?query=${encodeURIComponent(q)}&limit=20&inc=release-groups&fmt=json`];
+    if (parts.length >= 2) {
+      for (let i = 1; i < Math.min(parts.length, 3); i++) {
+        const t = parts.slice(0, i).join(' '), a = parts.slice(i).join(' ');
+        urls.push(`https://musicbrainz.org/ws/2/release?query=release:${encodeURIComponent(t)}%20AND%20artist:${encodeURIComponent(a)}&limit=10&inc=release-groups&fmt=json`);
+        urls.push(`https://musicbrainz.org/ws/2/release?query=release:${encodeURIComponent(a)}%20AND%20artist:${encodeURIComponent(t)}&limit=10&inc=release-groups&fmt=json`);
+      }
+    }
+    const fetchOpts = { headers: { 'User-Agent': UA }, signal };
+    const results = await Promise.allSettled(urls.slice(0, 3).map(u => fetch(u, fetchOpts).then(r => r.json())));
+    if (signal.aborted) return;
+
+    const allReleases = [];
+    results.forEach(res => { if (res.status === 'fulfilled') allReleases.push(...(res.value.releases || [])); });
+    if (!allReleases.length) { box.innerHTML = '<div class="res-box"><div class="s-status">Sin resultados. Probá otro nombre.</div></div>'; return; }
+
+    // Deduplicar por release-group
+    const seen = new Map();
+    allReleases.forEach(r => {
+      const rgid = r['release-group']?.id || r.id;
+      const sc = scoreRelease(r, q);
+      if (!seen.has(rgid) || seen.get(rgid)._sc < sc) seen.set(rgid, { ...r, _sc: sc });
+    });
+    const deduped = [...seen.values()].sort((a, b) => b._sc - a._sc).slice(0, 8);
+
+    window._sr = deduped.map(r => ({
+      mbid: r.id, rgid: r['release-group']?.id || r.id,
+      title: r.title,
+      artist: (r['artist-credit'] || [{ name: '?' }])[0].name,
+      year: r.date ? r.date.slice(0, 4) : '',
+      country: r.country || '',
+      hasFront: !!(r['cover-art-archive']?.front),
+      cover: '', tracks: []
     }));
-    box.innerHTML=`<div class="res-box">${window._sr.map((item,i)=>`
-      <div class="res-item" onclick="pickAlbum(${i})">
-        <div class="res-th img-shimmer">
+
+    // Mostrar lista inmediatamente
+    box.innerHTML = `<div class="res-box">${window._sr.map((item, i) => `
+      <div class="res-item" onclick="pickAlbum(${i})" id="res-item-${i}">
+        <div class="res-th img-shimmer" id="res-th-${i}">
           <div class="res-th-ph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
-          <img data-src="${item.cover}" alt="" onload="this.style.opacity='1';this.closest('.img-shimmer')&&this.closest('.img-shimmer').classList.remove('img-shimmer')" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;opacity:0;transition:opacity .3s">
         </div>
         <div class="res-info">
           <div class="res-name">${item.title}</div>
-          <div class="res-sub">${item.artist}${item.year?' · '+item.year:''}${item.country?' · '+item.country:''}</div>
+          <div class="res-sub">${item.artist}${item.year ? ' · ' + item.year : ''}</div>
         </div>
         <div class="res-arr">›</div>
       </div>`).join('')}</div>`;
-  initLazy();
-  }catch{box.innerHTML='<div class="res-box"><div class="s-status">Error al buscar. Revisá tu conexión.</div></div>'}
+
+    // Cargar portadas: primero las que ya están en cache, luego el resto en paralelo
+    const toFetch = [];
+    window._sr.forEach((item, i) => {
+      if (_coverCache.has(item.rgid)) {
+        const c = _coverCache.get(item.rgid);
+        if (c) { item.cover = c; injectCoverThumb(document.getElementById(`res-th-${i}`), c); }
+      } else {
+        toFetch.push({ item, i });
+      }
+    });
+    // Fetch portadas en paralelo usando la API JSON (sin redirects)
+    toFetch.forEach(({ item, i }) => fetchCoverJSON(item, i));
+
+  } catch (e) {
+    if (!signal.aborted) box.innerHTML = '<div class="res-box"><div class="s-status">Error al buscar. Revisá tu conexión.</div></div>';
+  }
+}
+
+/* ---- PORTADAS VÍA API JSON (sin redirects, directo a imagen) ---- */
+async function fetchCoverJSON(item, i) {
+  const th = document.getElementById(`res-th-${i}`);
+  // Intentar release-group primero (cubre más casos), luego release específico
+  const endpoints = [
+    `https://coverartarchive.org/release-group/${item.rgid}`,
+    `https://coverartarchive.org/release/${item.mbid}`
+  ];
+  for (const ep of endpoints) {
+    try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 4000);
+      const r = await fetch(ep, { signal: ctrl.signal });
+      clearTimeout(tid);
+      if (!r.ok) continue;
+      const data = await r.json();
+      // Buscar imagen front de 250px directamente en la respuesta JSON
+      const img = data.images?.find(im => im.front);
+      const url = img?.thumbnails?.['250'] || img?.thumbnails?.small || img?.image;
+      if (url) {
+        _coverCache.set(item.rgid, url);
+        item.cover = url;
+        if (th) injectCoverThumb(th, url);
+        return;
+      }
+    } catch { /* timeout o error, probar siguiente */ }
+  }
+  _coverCache.set(item.rgid, null);
+}
+
+function injectCoverThumb(th, url) {
+  if (!th) return;
+  th.classList.remove('img-shimmer');
+  const img = document.createElement('img');
+  img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;opacity:0;transition:opacity .3s';
+  img.onload = () => { img.style.opacity = '1'; };
+  img.onerror = () => { img.remove(); };
+  img.src = url;
+  th.appendChild(img);
 }
 
 async function pickAlbum(idx){
   const item=window._sr[idx];sel=item;
-  document.getElementById('res-box').innerHTML='<div class="res-box"><div class="s-status">Cargando tracklist...</div></div>';
+  document.getElementById('res-box').innerHTML='<div class="res-box"><div class="s-status">cargando tracklist...</div></div>';
   document.getElementById('s-inp').value=item.title;
+  // Portada: cache inmediato, o fetch en paralelo con el tracklist
+  if (!sel.cover) {
+    if (_coverCache.has(sel.rgid)) {
+      const c = _coverCache.get(sel.rgid); if (c) sel.cover = c;
+    } else {
+      // Disparar en paralelo para que llegue mientras carga el tracklist
+      fetchCoverJSON(sel, -1).then(() => {
+        if (sel.cover) {
+          document.getElementById('sh-bg').style.backgroundImage = `url(${sel.cover})`;
+          const covEl = document.getElementById('sh-cov');
+          if (covEl) covEl.querySelector('img') && (covEl.querySelector('img').src = sel.cover);
+        }
+      });
+    }
+  }
   try{
     const r=await fetch(`https://musicbrainz.org/ws/2/release/${item.mbid}?inc=recordings+genres+tags+labels&fmt=json`,{headers:{'User-Agent':'rageylo-ratings/3.0 (https://aitiano65.neocities.org)'}});
     const d=await r.json();
@@ -712,10 +889,11 @@ function showScoreStep(){
   document.getElementById('sh-type').textContent=typeStr;
   document.getElementById('sh-title').textContent=sel.title;
   document.getElementById('sh-artist').textContent=sel.artist;
-  const meta=[sel.year,sel.tracks.length+' canciones',sel.label].filter(Boolean).join(' · ');
+  const durStr=sel.totalDuration?fmtDur(sel.totalDuration):'';
+  const meta=[sel.year,sel.tracks.length+' canciones',durStr].filter(Boolean).join(' · ');
   document.getElementById('sh-meta').textContent=meta;
   document.getElementById('score-tracks').innerHTML=sel.tracks.map((t,i)=>`
-    <div class="sc-row" style="animation-delay:${i*.02}s">
+    <div class="sc-row" style="animation-delay:${Math.min(i*.015,0.3)}s">
       <div class="sc-num">${i+1}</div>
       <div class="sc-name" title="${t.name}">${t.name}${t.duration?`<span style="color:var(--txt3);font-size:11px;margin-left:8px;font-family:'DM Mono',monospace">${fmtDur(t.duration)}</span>`:''}</div>
       <input type="number" class="ni" min="0" max="10" step="0.1" placeholder="—" id="ni-${i}" oninput="syncNi(${i})">
@@ -737,24 +915,17 @@ function syncNi(i){
 function recalc(){
   const sc=sel.tracks.filter(t=>t.score!==null&&!isNaN(t.score));
   const avg=sc.length?sc.reduce((a,b)=>a+b.score,0)/sc.length:null;
-  const ry=rym(avg),col=avg!==null?scCol(avg):'var(--txt3)';
+  const col=avg!==null?scCol(avg):'var(--txt3)';
   const ln=document.getElementById('live-num');ln.textContent=avg!==null?avg.toFixed(2):'—';ln.style.color=col;
   const lr=document.getElementById('live-rym');lr.textContent=avg!==null?'/ 10':'';lr.style.background='transparent';lr.style.color='var(--txt3)';
   document.getElementById('sum-grade').textContent=avg!==null?avg.toFixed(2):'—';document.getElementById('sum-grade').style.color=col;
-  document.getElementById('sum-grade-lbl').textContent=avg!==null?'/ 10':'Sin puntuaciones';
-  const dist=Array(10).fill(0);sc.forEach(t=>dist[Math.min(9,Math.floor(t.score))]++);
-  const maxd=Math.max(...dist,1);
-  document.getElementById('sum-dist').innerHTML=[9,8,7,6,5,4,3,2,1,0].map(n=>`<div class="dist-row">
-    <div class="dist-lbl">${n}</div>
-    <div class="dist-bg"><div class="dist-fill" style="width:${Math.round(dist[n]/maxd*100)}%;background:${scCol(n+.5)}"></div></div>
-    <div class="dist-ct">${dist[n]}</div>
-  </div>`).join('');
+  document.getElementById('sum-grade-lbl').textContent=avg!==null?'/ 10':'sin puntuaciones';
   const best=sc.length?sc.reduce((a,b)=>a.score>b.score?a:b):null;
   const worst=sc.length?sc.reduce((a,b)=>a.score<b.score?a:b):null;
   document.getElementById('sum-stats').innerHTML=[
-    ['Puntuadas',`${sc.length}/${sel.tracks.length}`],
-    ['Máxima',best?best.score.toFixed(1)+' — '+best.name:'—'],
-    ['Mínima',worst?worst.score.toFixed(1)+' — '+worst.name:'—'],
+    ['puntuadas',`${sc.length}/${sel.tracks.length}`],
+    ['máxima',best?best.score.toFixed(1)+' — '+best.name:'—'],
+    ['mínima',worst?worst.score.toFixed(1)+' — '+worst.name:'—'],
   ].map(([k,v])=>`<div class="sum-row"><div class="sum-key">${k}</div><div class="sum-val">${v}</div></div>`).join('');
   document.getElementById('btn-save').disabled=!sc.length;
 }
